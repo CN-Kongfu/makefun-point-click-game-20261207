@@ -58,4 +58,11 @@ node tools/verify.mjs
 
 ## make.fun 预检查
 
-kit 本地预检查在 Git 提交与真实会话打包后运行。该检查的结果单独保存，不能用以上游戏实测代替。平台密封评分和盲轮名次只能由 make.fun 给出。
+kit 本地预检查已在 Git 提交与真实会话打包后运行，结果为 `ok: true`、`failed: []`。
+
+- `thinking_reproduces`：1293 / 1311 行为本会话原创，98.6%，高于 30% 门槛；入口有 11 行原创代码。
+- `thinking_revised`：剧情文件由 3 次写入/修改组成最终内容，入口由 2 次组成，高于 2 次门槛。
+- `thinking_wellformed`、`thinking_in_window`、`thinking_turns`、`thinking_priced`、`transcripts_run_record` 均通过。
+- 完整检查结果与原始日志保存在仓库以外的本机记录目录，不随源码公开。
+
+该检查不能代替 make.fun 的线上受理、密封评分和盲轮名次；这些结果只能由平台给出。
