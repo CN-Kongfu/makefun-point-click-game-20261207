@@ -1,52 +1,66 @@
-/* 所有音色均由振荡器现场合成，不加载外部声音或采样。 */
-window.TideSound = (() => {
-  let context;
-  let master;
-  let enabled = true;
-  function wake() {
-    if (!enabled) return;
-    try {
-      if (!context) {
-        context = new (window.AudioContext || window.webkitAudioContext)();
-        master = context.createGain();
-        master.gain.value = 0.12;
-        master.connect(context.destination);
+'use strict';
+// Original oscillators and filtered noise; there are no audio files or network sources.
+window.DawnSound = (() => {
+  let context, master, sea, enabled = false;
+  function start() {
+    if (!context) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return false;
+      context = new Audio();
+      master = context.createGain();
+      master.gain.value = 0.16;
+      master.connect(context.destination);
+      const buffer = context.createBuffer(1, context.sampleRate * 5, context.sampleRate);
+      const channel = buffer.getChannelData(0);
+      let seed = 11741, smooth = 0;
+      for (let i = 0; i < channel.length; i++) {
+        seed = (seed * 16807) % 2147483647;
+        smooth = (smooth + ((seed / 2147483647) * 2 - 1) * .035) / 1.035;
+        channel[i] = smooth * (0.4 + 0.3 * Math.sin(i / context.sampleRate * 1.3));
       }
-      if (context.state === 'suspended') context.resume().catch(() => {});
-    } catch { /* 不支持音频的浏览器仍能完整游玩。 */ }
+      sea = context.createBufferSource();
+      sea.buffer = buffer;
+      sea.loop = true;
+      const filter = context.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 430;
+      const gain = context.createGain();
+      gain.gain.value = 0.28;
+      sea.connect(filter).connect(gain).connect(master);
+      sea.start();
+    }
+    return true;
   }
-  function note(frequency, delay, duration, kind = 'sine', volume = 0.4) {
-    if (!enabled || !context || !master) return;
-    const start = context.currentTime + delay;
-    const oscillator = context.createOscillator();
-    const envelope = context.createGain();
-    oscillator.type = kind;
-    oscillator.frequency.setValueAtTime(frequency, start);
-    envelope.gain.setValueAtTime(0.0001, start);
-    envelope.gain.exponentialRampToValueAtTime(volume, start + 0.015);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-    oscillator.connect(envelope);
-    envelope.connect(master);
-    oscillator.start(start);
-    oscillator.stop(start + duration + 0.03);
+  function tone(frequency, delay, duration, strength = .18, type = 'sine') {
+    if (!enabled || !context) return;
+    const time = context.currentTime + delay;
+    const oscillator = context.createOscillator(), gain = context.createGain();
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, time);
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(strength, time + .015);
+    gain.gain.exponentialRampToValueAtTime(.0001, time + duration);
+    oscillator.connect(gain).connect(master);
+    oscillator.start(time);
+    oscillator.stop(time + duration + .02);
   }
-  function play(kind) {
-    wake();
-    if (kind === 'pick') { note(523.25, 0, .24, 'triangle', .25); note(783.99, .06, .32, 'sine', .2); }
-    else if (kind === 'step') { note(100, 0, .09, 'triangle', .15); }
-    else if (kind === 'turn') { note(220, 0, .09, 'triangle', .18); note(330, .02, .09, 'triangle', .07); }
-    else if (kind === 'warm') { [293.66, 440, 587.33].forEach((f, i) => note(f, i * .13, .7, 'sine', .2)); }
-    else if (kind === 'repair') { [261.63, 329.63, 392].forEach((f, i) => note(f, i * .1, .7, 'triangle', .22)); }
-    else if (kind === 'bell' || kind === 'ending') {
-      const phrase = kind === 'ending' ? [293.66, 440, 587.33, 659.25, 587.33, 880] : [293.66, 440, 587.33];
-      phrase.forEach((f, i) => { note(f, i * .35, 1.8, 'sine', .45); note(f * 2.003, i * .35, .75, 'sine', .1); });
-    } else if (kind === 'no') note(146.83, 0, .3, 'sine', .13);
-    else note(392, 0, .12, 'sine', .12);
-  }
-  function set(value) {
-    enabled = value;
-    if (master) master.gain.setTargetAtTime(enabled ? .12 : 0, context.currentTime, .04);
-    if (enabled) wake();
-  }
-  return { wake, play, set };
+  return {
+    toggle() {
+      try {
+        if (!start()) return false;
+        enabled = !enabled;
+        if (enabled) context.resume(); else context.suspend();
+        return enabled;
+      } catch (_) { return false; }
+    },
+    play(kind) {
+      if (kind === 'bell') { tone(392, 0, 2, .3); tone(784, .008, 1.2, .09); tone(1108, .01, .7, .04); }
+      else if (kind === 'success') { [293.66, 369.99, 440, 587.33].forEach((n, i) => tone(n, i * .12, .85, .2)); }
+      else if (kind === 'ending') { [196, 293.66, 392, 493.88, 587.33, 784].forEach((n, i) => tone(n, i * .35, 3, .2)); }
+      else if (kind === 'turn') { tone(130.81, 0, .15, .1, 'triangle'); tone(196, .04, .13, .08); }
+      else if (kind === 'ember') { tone(174.61, 0, .9, .14); tone(261.63, .15, 1.2, .1); }
+      else tone(440, 0, .08, .07);
+    },
+    get active() { return enabled; }
+  };
 })();

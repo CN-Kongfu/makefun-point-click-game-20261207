@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173d43">
-  <title>The Lost-Tide Post · 潮汐失物局</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173d43'/%3E%3Cpath d='M5 10h22v15H5zM5 10l11 9 11-9' fill='none' stroke='%23f2bf62' stroke-width='2'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142d3b">
+  <title>Borrowed Dawn · 借来的黎明</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="story.js"></script>
   <script defer src="art.js"></script>
@@ -13,53 +12,24 @@
   <script defer src="game.js"></script>
 </head>
 <body>
-  <main id="adventure" aria-label="The Lost-Tide Post adventure game">
-    <header class="mast">
-      <div class="identity"><h1>The Lost-Tide Post</h1><span id="subtitle">A small adventure about finding your way home</span></div>
-      <nav id="locations" aria-label="Travel"></nav>
-      <div class="tools">
-        <button id="journalButton" title="Notebook (J)">Notebook</button>
-        <button id="soundButton" aria-pressed="true" title="Toggle sound (M)">Sound on</button>
-        <button id="languageButton" lang="zh-CN">中文</button>
-      </div>
-    </header>
-    <section id="stage" aria-label="Hand-painted adventure scene">
-      <canvas id="scene" width="1280" height="550" aria-label="The post office above the sea"></canvas>
-      <div class="scene-heading"><span id="chapter">The last collection</span><h2 id="sceneName">The post office</h2></div>
-      <div id="objective" role="status"></div>
-      <div id="hotspots" aria-label="Things you can interact with"></div>
-      <div id="speech" aria-hidden="true"></div>
-      <div id="cursorLabel" aria-hidden="true"></div>
-      <button id="revealButton" title="Show every hotspot (Space)">Hold Space to look around</button>
-      <span class="scene-caption" id="sceneCaption">A place for everything the sea could not keep.</span>
-    </section>
-    <section id="conversation" aria-live="polite" aria-atomic="true">
-      <span id="speaker">Morrow, the postkeeper</span>
-      <p id="dialogue"></p>
-      <button id="hintButton" title="A gentle hint (H)">A little help?</button>
-    </section>
-    <footer id="satchel">
-      <div class="satchel-label"><strong id="satchelTitle">Your satchel</strong><span id="itemInstruction">Select an object, then its destination.</span></div>
-      <div id="inventory" aria-label="Inventory"></div>
-      <button id="inspectButton" disabled>Look closer</button>
-      <button id="deselectButton" disabled title="Put away the selected item (Escape)">Put away</button>
-    </footer>
-    <div class="key-guide"><span id="keyGuide">Click to walk & interact · Tab / Enter to explore · J notebook · H hint · Esc put away</span><span id="saved">Progress saved on this device</span></div>
-  </main>
-  <dialog id="notebook" aria-labelledby="notebookTitle">
-    <div class="dialog-top"><h2 id="notebookTitle">The courier's notebook</h2><button data-close="notebook" aria-label="Close notebook">×</button></div>
-    <div class="notebook-body"><div id="notes"></div><aside id="notebookAside"></aside></div>
-    <div class="dialog-bottom"><button id="restartButton">Begin a new delivery</button><button data-close="notebook" id="returnButton">Return to the shore</button></div>
-  </dialog>
-  <dialog id="tuning" aria-labelledby="tuningTitle">
-    <div class="dialog-top"><h2 id="tuningTitle">The tide's three notes</h2><button data-close="tuning" aria-label="Close tide dial">×</button></div>
-    <p id="tuningDescription"></p><div id="dials"></div><p id="tuningFeedback" role="status"></p><button id="ringButton">Ring the tide bell</button>
-  </dialog>
-  <dialog id="ending" aria-labelledby="endingTitle">
-    <p id="endingKicker">Delivery complete</p><h2 id="endingTitle">Some things find their way home.</h2><p id="endingText"></p>
-    <div class="ending-seal" aria-hidden="true">✉</div><p id="endingSignature">One letter. One light. An ocean less lonely.</p>
-    <button id="exploreButton">Stay by the water</button><button id="playAgainButton">Deliver it again</button>
-  </dialog>
-  <dialog id="restartConfirm" aria-labelledby="restartTitle"><h2 id="restartTitle">Begin again?</h2><p id="restartText">This starts a fresh delivery and replaces this game's saved progress.</p><div class="dialog-bottom"><button data-close="restartConfirm" id="cancelRestart">Keep exploring</button><button id="confirmRestart">Start fresh</button></div></dialog>
+<main id="adventure" aria-label="Borrowed Dawn point and click adventure">
+  <header>
+    <div class="title"><h1>Borrowed Dawn</h1><span>借来的黎明</span></div>
+    <div class="chapter"><span id="chapter">The sleeping quay</span><small id="objective">Find a way into the lighthouse</small></div>
+    <nav aria-label="Game controls"><button id="sound" aria-pressed="false">Sound off</button><button id="help">How to play</button><button id="hint">Hint <kbd>H</kbd></button></nav>
+  </header>
+  <section id="stage" aria-label="The sleeping quay">
+    <canvas id="painting" width="1280" height="540" aria-label="An original painted lighthouse scene"></canvas>
+    <div id="hotspots" aria-label="Places to explore"></div>
+    <div id="scene-caption" aria-hidden="true">Greywake Island, one hour before sunrise</div>
+    <div id="puzzle" hidden></div>
+    <div id="ending" hidden></div>
+  </section>
+  <section class="dialogue" aria-label="Dialogue"><span id="speaker">Mara, the lamplighter</span><p id="line" aria-live="polite">The last ferry leaves at dawn. Until this lamp is lit, no one can find their way home.</p><div id="choices"></div></section>
+  <section class="inventory" aria-label="Inventory"><div class="inventory-label">In your satchel<small id="selection">Choose an object, then a place</small></div><div id="items"></div><button id="look" title="Inspect selected object">Inspect <kbd>I</kbd></button></section>
+  <footer><span id="progress">The sea is waiting.</span><span>Click to explore · <kbd>Tab</kbd> + <kbd>Enter</kbd> · <kbd>1</kbd>–<kbd>6</kbd> objects · <kbd>Esc</kbd> cancel</span><button id="restart">Start again</button></footer>
+</main>
+<dialog id="guide"><h2>A little light goes a long way.</h2><p>You are Mara, the island's last lamplighter. Follow the path from the quay to the lantern room and help the last ferry find its way home.</p><p>Click a named place to explore. Select an object in your satchel, then click where you want to use it. Select another object to combine them. Nothing can be lost or used incorrectly.</p><p>Use Tab and Enter for every control, 1–6 to select an object, I to inspect it, H for a gentle hint, and Escape to cancel a selection or close a puzzle. Progress saves automatically when the browser allows it.</p><p>Sound is optional. All artwork and sounds are made by this game's own code. Everything works offline.</p><button id="close-guide">Return to the island</button></dialog>
+<dialog id="restart-dialog"><h2>Return to the beginning?</h2><p>This clears your saved journey. The lighthouse will wait for you.</p><button id="confirm-restart">Begin a new journey</button><button id="cancel-restart">Keep playing</button></dialog>
 </body>
 </html>

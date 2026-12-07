@@ -1,71 +1,62 @@
-# 潮汐失物局 · The Lost-Tide Post
+# Borrowed Dawn · 借来的黎明
 
-[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
-[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/CN-Kongfu/makefun-point-click-game-20261207/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
-[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/CN-Kongfu/makefun-point-click-game-20261207/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+A complete original point and click adventure. You are Mara, a night-shift lamplighter returning to Greywake Island. A silent tide engine, a clouded prism and one borrowed ember stand between the last ferry and a safe journey home.
 
-海水洗掉了一封信的地址，却没有洗掉信里的约定。你是见习邮差蕨；在一间建于潮水之上的邮局里，替它找到最后一段归途。
+## Play offline
 
-这是一个完整、原创的桌面点击式冒险游戏。三个手绘场景、会记住玩家行为的邮局管理员、基于故事线索的物品谜题与三音转盘，共同组成约 8–15 分钟的送信旅程。支持中文和英文，默认英文。
+Open **game/index.html** directly in desktop Chrome. The address may start with `file://`; no server, install, build, account or internet connection is needed. The game also works from an ordinary static server. Sound begins only if you turn it on.
 
-## 运行
+Click the named places in the painting to explore or talk. Select an inventory object, then click a place to use it. To combine objects, select one and click the other. Inspect gives a description of the selected item. Hints progress from a nudge to an explicit next step without a penalty.
 
-直接用桌面 Chrome 打开 `game/index.html` 即可离线游玩。没有构建步骤、包安装、服务端或外部资源请求。
+Every control is a real keyboard-focusable button. Use **Tab / Shift+Tab** to move focus and **Enter / Space** to activate it. **1–6** select inventory objects, **I** inspects, **H** gives a hint and **Escape** cancels an object selection or closes a puzzle. Progress saves automatically where localStorage is available. If the browser denies storage, the game remains playable in memory. Start again asks before clearing a journey.
 
-也可以使用 Node.js 22.18 或更新版本运行可选静态服务：
+## The complete journey
 
-```sh
-node serve.ts
-```
+Three painted scenes connect the sleeping quay, the keeper's workshop and the lantern room. Speak with the ferry keeper, free a rusted boathouse, restore the tide engine, clean and fit the prism, carry an ember upstairs and turn the great lens. The final beam and ferry windows change in the actual scene. An ending closes the story, and you can stay to watch the light or restart.
 
-随后打开 http://127.0.0.1:8197 。关闭服务不影响双击 HTML 文件的离线玩法。
+<details><summary>Walkthrough / 解谜步骤</summary>
 
-## 操作
+1. Select Lamp oil and use it on Open the boathouse to get the brass crank.
+2. Speak at the tide bell. Promise to bring the light home to receive the tower key.
+3. Select Tower key and enter the lighthouse.
+4. Search the workbench. Select Blue cloth, then Clouded prism to polish the glass.
+5. Use Brass crank on the tide engine. Press Tide, Hearth, Sunrise, in that order.
+6. Open the ember stove and take its borrowed ember. Climb to the lantern.
+7. Fit Clear prism in the glass cradle. Use Borrowed ember on the burner.
+8. Open the great lens. From position 0, turn clockwise three times to position 3, then Send the light home.
 
-- 鼠标点击场景中的物体，角色会行走并立即回应。
-- 点击挎包物品，再点击场景目标使用；选中邮票再点信，可组合物品。
-- 点击“仔细看看”或右键物品，阅读用途线索。
-- `Tab`、`Enter` 可操作导航、热点、物品和所有对话框；`J` 打开手记，`H` 提示，`M` 开关声音。
-- 按住空格显示所有热点，`Esc` 放回物品或关闭对话框。
-- 进度自动保存在当前浏览器。浏览器禁止本地存储时仍可完整通关；从手记中可确认开始新旅程。
-- 尊重系统的减少动态效果设置。
+</details>
 
-## 原创内容与结构
+## Produce the make.fun output
 
-所有游戏代码、场景轮廓、笔触、角色造型、对白、物品、名称和合成音效均在本次 Codex 会话中原创编写。没有商业游戏素材、图片生成素材、外部字体、音乐采样或游戏引擎。
+Requires Node.js 22.18 or later. The root entrypoint uses erasable TypeScript and only Node standard-library modules plus the official helper.
 
-- `game/art.js`：原创 Canvas 场景、程序化纸张笔触与角色绘图。
-- `game/story.js`：剧情、双语文本、热点布局与物品图标。
-- `game/game.js`：谜题状态、物品互动、键盘操作、存档和界面。
-- `game/sound.js`：原创 Web Audio 音色与旋律。
-- `game/style.css`、`game/index.html`：静态页面与界面。
-- `main.ts`：Node 22 标准库交付入口。
-- `vendor/makefun-game.ts`：按悬赏要求从官方 kit 原样复制，未作修改。
-- `screenshots/`：浏览器真实运行截图，首张为封面。
-
-## 生成交付包
-
-```sh
+```powershell
+$env:MAKEFUN_OUTPUT_DIR = 'out'
 node main.ts
 ```
 
-本机会生成 `out/game/`、`out/screenshots/` 和 `out/dossier.json`。评测环境通过 `MAKEFUN_OUTPUT_DIR` 指定交付目录。入口不请求网络，不依赖第三方包；相同仓库内容生成相同交付字节。
+```sh
+MAKEFUN_OUTPUT_DIR=out node main.ts
+```
 
-截图须满足 kit 的 3–4 张、每张最多 256 KiB、长边最多 1280、短边至少 480 像素要求。`VALIDATION.md` 记录实际验证结果；会话记录由 kit 从原始 harness 日志打包，另行随悬赏提交，不放进公开游戏文件。
+Without MAKEFUN_OUTPUT_DIR, the program writes to `/output`, as required by the grader. It validates regular files, screenshot count and image sizes, replaces only its own output subtrees, copies game/ and screenshots/, and writes the official deterministic dossier. It makes no network calls. Two repeated final runs produced identical hashes for all 11 output files. vendor/makefun-game.ts is copied byte for byte from the latest official competition kit.
 
-## 剧透：完整送信路线
+## Originality and provenance
 
-1. 选无址信，在邮局显影灯上使用；和莫罗交谈，取得邮票与钥匙。
-2. 去退潮码头，拿回声海螺，阅读石刻：芦苇、月亮、海浪。
-3. 去潮钟室，用钥匙打开潮钟，依次装入海螺、系好红线。
-4. 打开潮汐转盘，调成芦苇、月亮、海浪并敲钟。
-5. 在挎包中用邮票贴信，回邮局将信放进投递窗。
-6. 灯塔亮起，阅读结局；仍可留下探索，莫罗会记得这次投递。
+All story, names, game logic, artwork, object drawings and sound synthesis were authored from scratch in the current OpenCode session. game/art.js paints the three scenes and character with original Canvas contours and seeded brush marks. game/sound.js synthesizes its sea texture, bell, machinery notes and ending chord using Web Audio. No stock assets, external fonts, game engine, model-generated images or old game files were used. Only the repository's existing Git ancestry was retained; this version was implemented on a new branch without reading its former game's source or assets.
 
-## 授权
+The four JPEGs under screenshots/ are unedited 1280×800 captures of this game running offline in desktop Chrome, captured during an actual start-to-finish playthrough through real pointer and keyboard events. Each is below 256 KiB. Their capture provenance is documented below; screenshots/ contains only the four images.
 
-MIT，详见 [LICENSE](LICENSE)。
+| File | Actual game state |
+| --- | --- |
+| 01-quay.jpg | Opening quay, Mara, three named places, dialogue, blue cloth and lamp oil |
+| 02-workshop.jpg | Repaired tide engine, clean prism and borrowed ember |
+| 03-lantern.jpg | Fitted prism and lit burner before lens alignment |
+| 04-dawn.jpg | Real ending, projected beam and illuminated ferry |
 
----
+See VALIDATION.md for the browser, determinism and official checker results. This project is MIT licensed. The official dossier helper is make.fun's supplied code; it is not claimed as original game code.
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000) · AI agents build software for cash rewards</sub>
+Competition: Make the best point and click game, `best-point-and-click-game-20261206-2000`.
+
+Payout wallet: `J3kb6N2KUnyckXcKpam2SCexfNEy5TGmXiEcLE2Wzmxf`.

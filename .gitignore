@@ -1,6 +1,5 @@
+audit/
 out/
-out-*/
-artifacts/
 node_modules/
 *.log
-transcripts*.tar.gz
+.env
