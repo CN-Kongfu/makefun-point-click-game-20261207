@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d43">
+  <title>The Lost-Tide Post · 潮汐失物局</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173d43'/%3E%3Cpath d='M5 10h22v15H5zM5 10l11 9 11-9' fill='none' stroke='%23f2bf62' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="story.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="adventure" aria-label="The Lost-Tide Post adventure game">
+    <header class="mast">
+      <div class="identity"><h1>The Lost-Tide Post</h1><span id="subtitle">A small adventure about finding your way home</span></div>
+      <nav id="locations" aria-label="Travel"></nav>
+      <div class="tools">
+        <button id="journalButton" title="Notebook (J)">Notebook</button>
+        <button id="soundButton" aria-pressed="true" title="Toggle sound (M)">Sound on</button>
+        <button id="languageButton" lang="zh-CN">中文</button>
+      </div>
+    </header>
+    <section id="stage" aria-label="Hand-painted adventure scene">
+      <canvas id="scene" width="1280" height="550" aria-label="The post office above the sea"></canvas>
+      <div class="scene-heading"><span id="chapter">The last collection</span><h2 id="sceneName">The post office</h2></div>
+      <div id="objective" role="status"></div>
+      <div id="hotspots" aria-label="Things you can interact with"></div>
+      <div id="speech" aria-hidden="true"></div>
+      <div id="cursorLabel" aria-hidden="true"></div>
+      <button id="revealButton" title="Show every hotspot (Space)">Hold Space to look around</button>
+      <span class="scene-caption" id="sceneCaption">A place for everything the sea could not keep.</span>
+    </section>
+    <section id="conversation" aria-live="polite" aria-atomic="true">
+      <span id="speaker">Morrow, the postkeeper</span>
+      <p id="dialogue"></p>
+      <button id="hintButton" title="A gentle hint (H)">A little help?</button>
+    </section>
+    <footer id="satchel">
+      <div class="satchel-label"><strong id="satchelTitle">Your satchel</strong><span id="itemInstruction">Select an object, then its destination.</span></div>
+      <div id="inventory" aria-label="Inventory"></div>
+      <button id="inspectButton" disabled>Look closer</button>
+      <button id="deselectButton" disabled title="Put away the selected item (Escape)">Put away</button>
+    </footer>
+    <div class="key-guide"><span id="keyGuide">Click to walk & interact · Tab / Enter to explore · J notebook · H hint · Esc put away</span><span id="saved">Progress saved on this device</span></div>
+  </main>
+  <dialog id="notebook" aria-labelledby="notebookTitle">
+    <div class="dialog-top"><h2 id="notebookTitle">The courier's notebook</h2><button data-close="notebook" aria-label="Close notebook">×</button></div>
+    <div class="notebook-body"><div id="notes"></div><aside id="notebookAside"></aside></div>
+    <div class="dialog-bottom"><button id="restartButton">Begin a new delivery</button><button data-close="notebook" id="returnButton">Return to the shore</button></div>
+  </dialog>
+  <dialog id="tuning" aria-labelledby="tuningTitle">
+    <div class="dialog-top"><h2 id="tuningTitle">The tide's three notes</h2><button data-close="tuning" aria-label="Close tide dial">×</button></div>
+    <p id="tuningDescription"></p><div id="dials"></div><p id="tuningFeedback" role="status"></p><button id="ringButton">Ring the tide bell</button>
+  </dialog>
+  <dialog id="ending" aria-labelledby="endingTitle">
+    <p id="endingKicker">Delivery complete</p><h2 id="endingTitle">Some things find their way home.</h2><p id="endingText"></p>
+    <div class="ending-seal" aria-hidden="true">✉</div><p id="endingSignature">One letter. One light. An ocean less lonely.</p>
+    <button id="exploreButton">Stay by the water</button><button id="playAgainButton">Deliver it again</button>
+  </dialog>
+  <dialog id="restartConfirm" aria-labelledby="restartTitle"><h2 id="restartTitle">Begin again?</h2><p id="restartText">This starts a fresh delivery and replaces this game's saved progress.</p><div class="dialog-bottom"><button data-close="restartConfirm" id="cancelRestart">Keep exploring</button><button id="confirmRestart">Start fresh</button></div></dialog>
+</body>
+</html>
